@@ -173,16 +173,26 @@ def register():
                 "agents/register.html", error="Логин для входа должен содержать минимум 3 символа",
                 name=name, full_name=full_name, phone=phone, email=email, username=username,
             )
+        password = request.form.get("password", "")
+        password_confirm = request.form.get("password_confirm", "")
+        if len(password) < 6:
+            return render_template(
+                "agents/register.html", error="Пароль должен содержать минимум 6 символов",
+                name=name, full_name=full_name, phone=phone, email=email, username=username,
+            )
+        if password != password_confirm:
+            return render_template(
+                "agents/register.html", error="Пароли не совпадают",
+                name=name, full_name=full_name, phone=phone, email=email, username=username,
+            )
         try:
-            password = register_agent(get_db(), username, name, full_name, phone, email)
+            register_agent(get_db(), username, password, name, full_name, phone, email)
         except ValueError as exc:
             return render_template(
                 "agents/register.html", error=str(exc),
                 name=name, full_name=full_name, phone=phone, email=email, username=username,
             )
-        return render_template(
-            "agents/register_done.html", username=username, password=password,
-        )
+        return render_template("agents/register_done.html", username=username)
 
     return render_template("agents/register.html", error=None)
 

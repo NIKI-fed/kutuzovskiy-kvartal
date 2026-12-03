@@ -1,24 +1,15 @@
 import json
 import os
-import secrets
 import sqlite3
-import string
 
 from flask import current_app, g
 from werkzeug.security import generate_password_hash
-
-# Readable alphabet (no easily confused characters like 0/O, 1/l/I).
-_PASSWORD_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789"
-_PASSWORD_LENGTH = 10
 
 # Hardcoded administrator credentials.
 ADMIN_USERNAME = "superuser"
 ADMIN_PASSWORD = "july2026"
 ADMIN_NAME = "Администратор"
 
-
-def generate_password(length: int = _PASSWORD_LENGTH) -> str:
-    return "".join(secrets.choice(_PASSWORD_ALPHABET) for _ in range(length))
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 INSTANCE_DIR = os.path.join(BASE_DIR, "instance")
@@ -411,10 +402,9 @@ def username_exists(db, username) -> bool:
     ).fetchone() is not None
 
 
-def register_agent(db, username, name, full_name="", phone="", email=""):
-    """Create a new agent account with a server-generated password.
+def register_agent(db, username, password, name="", full_name="", phone="", email=""):
+    """Create a new agent account with a user-supplied password.
 
-    Returns the generated plaintext password (shown to the agent once).
     Raises ValueError if the username is already taken.
     """
     username = (username or "").strip()
@@ -424,6 +414,4 @@ def register_agent(db, username, name, full_name="", phone="", email=""):
         raise ValueError("Этот логин недоступен")
     if username_exists(db, username):
         raise ValueError("Такой логин уже занят")
-    password = generate_password()
     add_agent(db, username, password, name, full_name, phone, email)
-    return password

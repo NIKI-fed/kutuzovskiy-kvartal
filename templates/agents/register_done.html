@@ -11,15 +11,11 @@
                 <span class="field__label">Логин</span>
                 <span class="reg-result__value">{{ username }}</span>
             </div>
-            <div class="reg-result__row">
-                <span class="field__label">Пароль</span>
-                <span class="reg-result__value reg-result__value--mono">{{ password }}</span>
-            </div>
         </div>
 
         <div class="reg-warning">
-            Ваш пароль для входа в кабинет: <strong>{{ password }}</strong>.
-            Сохраните его. Восстановление пароля возможно будет только через администратора.
+            Войдите в кабинет, используя свой логин и пароль, который вы указали при регистрации.
+            Восстановление пароля возможно только через администратора.
         </div>
 
         <a href="{{ url_for('agents.login') }}" class="btn btn--primary btn--full">Войти в кабинет</a>

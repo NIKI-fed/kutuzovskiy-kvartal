@@ -4,7 +4,7 @@
 <div class="login-wrap">
     <form class="login-card" method="post" action="{{ url_for('agents.register') }}">
         <h1 class="login-card__title">Новый аккаунт агента</h1>
-        <p class="login-card__subtitle">Заполните данные — пароль мы сгенерируем за вас</p>
+        <p class="login-card__subtitle">Заполните данные и придумайте пароль для входа</p>
 
         {% if error %}<div class="login-card__error">{{ error }}</div>{% endif %}
 
@@ -31,6 +31,16 @@
         <label class="field">
             <span class="field__label">Логин для входа</span>
             <input class="field__input" type="text" name="username" value="{{ username }}" autocomplete="username" required>
+        </label>
+
+        <label class="field">
+            <span class="field__label">Пароль</span>
+            <input class="field__input" type="password" name="password" autocomplete="new-password" minlength="6" required>
+        </label>
+
+        <label class="field">
+            <span class="field__label">Повторите пароль</span>
+            <input class="field__input" type="password" name="password_confirm" autocomplete="new-password" minlength="6" required>
         </label>
 
         <button type="submit" class="btn btn--primary btn--full">Зарегистрироваться</button>
